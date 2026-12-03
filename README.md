@@ -9,6 +9,23 @@ and that the improvement carries over to Go 1.27 and the development tree.
 
 ## Result
 
+Time per operation (lower is better). Percentages are relative to Go 1.25.
+
+| Benchmark | Go 1.25.14 | Go 1.26.11 | Go 1.27.4 | tip (go1.28-devel) |
+|---|---:|---:|---:|---:|
+| `CgoNop` (1 cgo call) | 31.93 ns | **22.20 ns** (-30.5%) | **21.66 ns** (-32.2%) | **22.48 ns** (-29.6%) |
+| `CgoGetenv` (3 cgo calls + malloc/free) | 168.2 ns | **134.7 ns** (-19.9%) | **131.6 ns** (-21.7%) | **135.3 ns** (-19.5%) |
+| geomean | 73.27 ns | 54.68 ns (-25.4%) | 53.38 ns (-27.1%) | 55.17 ns (-24.7%) |
+
+A single Go → C → Go round trip went from about **32 ns to 22 ns (-30%)**.
+Go 1.27 and tip are within noise of Go 1.26: the gain arrived in 1.26 and has stayed.
+
+tip is `go1.28-devel_c0be467486` (2026-10-20). Every result is the median of 10 runs,
+with p=0.000 against Go 1.25 according to benchstat.
+
+<details>
+<summary>Raw benchstat output</summary>
+
 ```
 goos: linux
 goarch: amd64
@@ -21,17 +38,9 @@ CgoGetenv-16   168.2n ± 2%   134.7n ± 3%  -19.89% (p=0.000 n=10)   131.6n ± 1
 geomean        73.27n        54.68n       -25.37%                  53.38n       -27.14%                  55.17n       -24.71%
 ```
 
-A single Go → C → Go round trip went from about **32 ns to 22 ns (-30%)**.
-Go 1.27 and tip are within noise of Go 1.26: the gain arrived in 1.26 and has stayed.
+</details>
 
-| | Version |
-|---|---|
-| go1.25 | go1.25.14 |
-| go1.26 | go1.26.11 |
-| go1.27 | go1.27.4 |
-| gotip | go1.28-devel_c0be467486 (2026-10-20) |
-
-Environment: Ubuntu 24.04 on WSL2 (kernel 6.18), gcc 13.3.0, `CGO_ENABLED=1`.
+Environment: AMD Ryzen 7 7735HS, Ubuntu 24.04 on WSL2 (kernel 6.18), gcc 13.3.0, `CGO_ENABLED=1`.
 
 ## What is measured
 
@@ -86,7 +95,15 @@ Go 1.27 と開発版(tip)でも同じ水準が続いていることを確認し�
 
 ### 結果
 
-上の表のとおり、空の C 関数を1回呼ぶコストは **約 32ns から約 22ns へ、約 30% 減りました**。
+1回の処理にかかった時間です(短いほど速い)。括弧内は Go 1.25 との比較です。
+
+| ベンチマーク | Go 1.25.14 | Go 1.26.11 | Go 1.27.4 | tip (go1.28-devel) |
+|---|---:|---:|---:|---:|
+| `CgoNop`(cgo 呼び出し1回) | 31.93 ns | **22.20 ns** (-30.5%) | **21.66 ns** (-32.2%) | **22.48 ns** (-29.6%) |
+| `CgoGetenv`(cgo 呼び出し3回 + malloc/free) | 168.2 ns | **134.7 ns** (-19.9%) | **131.6 ns** (-21.7%) | **135.3 ns** (-19.5%) |
+| 幾何平均 | 73.27 ns | 54.68 ns (-25.4%) | 53.38 ns (-27.1%) | 55.17 ns (-24.7%) |
+
+空の C 関数を1回呼ぶコストは **約 32ns から約 22ns へ、約 30% 減りました**。
 `CString` → `getenv` → `free` の3回の呼び出しでは約 20% 減っています。
 Go 1.27 と tip は Go 1.26 との差が誤差の範囲で、1.26 で入った改善がそのまま続いています。
 
