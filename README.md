@@ -1,4 +1,6 @@
-# cgo-faster
+# go-cgo-overhead-benchmark
+
+**TL;DR: one cgo call costs about 30% less in Go 1.26 than in Go 1.25 (32 ns → 22 ns).**
 
 A tiny benchmark that shows how much cheaper **cgo calls** became in **Go 1.26**,
 and that the improvement carries over to Go 1.27 and the development tree.
@@ -57,6 +59,9 @@ every syscall and cgo call. The CL itself reports `CgoCall` -18% on an AMD EPYC
 ## Reproduce
 
 ```sh
+git clone https://github.com/mattn/go-cgo-overhead-benchmark
+cd go-cgo-overhead-benchmark
+
 go install golang.org/dl/go1.25.14@latest && go1.25.14 download
 go install golang.org/dl/go1.26.11@latest && go1.26.11 download
 go install golang.org/dl/go1.27.4@latest  && go1.27.4 download
@@ -73,6 +78,8 @@ Absolute numbers depend on the CPU. Look at the relative change.
 ---
 
 ## 日本語
+
+**要約:Go 1.26 では、cgo 呼び出し1回のコストが Go 1.25 より約 30% 下がりました(32ns → 22ns)。**
 
 Go 1.26 で **cgo 呼び出しのコスト**がどれだけ下がったかを見る、小さなベンチマークです。
 Go 1.27 と開発版(tip)でも同じ水準が続いていることを確認しています。
