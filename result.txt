@@ -1,0 +1,9 @@
+goos: linux
+goarch: amd64
+pkg: cgofaster
+cpu: AMD Ryzen 7 7735HS with Radeon Graphics        
+             │ go1.25.log  │             go1.26.log              │             go1.27.log              │              gotip.log              │
+             │   sec/op    │   sec/op     vs base                │   sec/op     vs base                │   sec/op     vs base                │
+CgoNop-16      31.93n ± 2%   22.20n ± 1%  -30.48% (p=0.000 n=10)   21.66n ± 2%  -32.17% (p=0.000 n=10)   22.48n ± 3%  -29.57% (p=0.000 n=10)
+CgoGetenv-16   168.2n ± 2%   134.7n ± 3%  -19.89% (p=0.000 n=10)   131.6n ± 1%  -21.74% (p=0.000 n=10)   135.3n ± 2%  -19.51% (p=0.000 n=10)
+geomean        73.27n        54.68n       -25.37%                  53.38n       -27.14%                  55.17n       -24.71%

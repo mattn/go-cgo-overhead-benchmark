@@ -1,0 +1,26 @@
+goos: linux
+goarch: amd64
+pkg: cgofaster
+cpu: AMD Ryzen 7 7735HS with Radeon Graphics        
+BenchmarkCgoNop-16       	55514836	        22.05 ns/op
+BenchmarkCgoNop-16       	54740372	        22.26 ns/op
+BenchmarkCgoNop-16       	54483466	        22.20 ns/op
+BenchmarkCgoNop-16       	56010742	        22.19 ns/op
+BenchmarkCgoNop-16       	55808050	        21.52 ns/op
+BenchmarkCgoNop-16       	54830778	        22.02 ns/op
+BenchmarkCgoNop-16       	54129056	        22.23 ns/op
+BenchmarkCgoNop-16       	54192072	        22.05 ns/op
+BenchmarkCgoNop-16       	55549634	        22.27 ns/op
+BenchmarkCgoNop-16       	55682046	        24.33 ns/op
+BenchmarkCgoGetenv-16    	 9064730	       133.1 ns/op
+BenchmarkCgoGetenv-16    	 9076098	       139.1 ns/op
+BenchmarkCgoGetenv-16    	 8849550	       135.8 ns/op
+BenchmarkCgoGetenv-16    	 8954670	       135.0 ns/op
+BenchmarkCgoGetenv-16    	 8882770	       138.7 ns/op
+BenchmarkCgoGetenv-16    	 8886039	       134.7 ns/op
+BenchmarkCgoGetenv-16    	 8896562	       134.7 ns/op
+BenchmarkCgoGetenv-16    	 8938183	       134.3 ns/op
+BenchmarkCgoGetenv-16    	 9127347	       131.7 ns/op
+BenchmarkCgoGetenv-16    	 9148990	       131.6 ns/op
+PASS
+ok  	cgofaster	24.426s
